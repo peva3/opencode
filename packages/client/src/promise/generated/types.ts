@@ -2794,6 +2794,7 @@ export type ConfigEntry =
           image_generate?: boolean | { model?: string | { providerID: string; model: string; variant?: string } }
           subagent_depth?: number
           location_idle_timeout?: string | false
+          plugin_gui_web?: boolean | Array<string>
           policies?: Array<{
             action:
               | "provider.use"
@@ -4888,6 +4889,10 @@ export type ExperimentalBlobGetInput = { readonly id: string }
 export type ExperimentalBlobGetOutput = globalThis.Uint8Array
 
 export type ExperimentalBrowserTunnelOutput = boolean
+
+export type ExperimentalPluginWebInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
+
+export type ExperimentalPluginWebOutput = { location: LocationPublicRef; data: Array<PluginInfo> }
 
 export type ExperimentalAutomationCreateInput = {
   readonly sessionID?: string | undefined
